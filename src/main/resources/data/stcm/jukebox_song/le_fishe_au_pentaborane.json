@@ -1,0 +1,8 @@
+{
+  "comparator_output": 3,
+  "description": {
+    "translate": "jukebox_song.stcm.le_fishe_au_pentaborane"
+  },
+  "length_in_seconds": 158,
+  "sound_event": "stcm:music.le_fishe_au_pentaborane"
+}
