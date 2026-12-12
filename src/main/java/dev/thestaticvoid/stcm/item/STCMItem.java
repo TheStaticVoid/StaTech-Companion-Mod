@@ -23,6 +23,8 @@ public class STCMItem {
             "prospector_pick", () -> new ProspectorPick(new Item.Properties().durability(128).stacksTo(1))
     );
 
+    public static final DeferredItem<Item> LE_FISHE_AU_PENTABORANE = ITEMS.register("le_fishe_au_pentaborane", () -> new Item(IS.of().food(STCMFoodRegistry.LE_FISHE_AU_PENTABORANE).jukeboxPlayable().rarity(Rarity.EPIC).stacksTo(16)))
+
     public static void init(IEventBus eventBus) {
         ITEMS.register(eventBus);
     }
