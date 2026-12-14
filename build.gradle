@@ -206,6 +206,9 @@ dependencies {
     runtimeOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}+${minecraft_version}"
     compileOnly "curse.maven:what-are-they-up-to-${watut_version}"
     localRuntimeOnly "curse.maven:what-are-they-up-to-${watut_version}"
+    // localRuntimeOnly "curse.maven:journeymap-32274:8658239"
+    // implementation "curse.maven:inventory-essentials-368825:8697019"
+    // implementation "curse.maven:balm-531761:8645517"
 }
 
 // This block of code expands all declared replace properties in the specified resource targets.
