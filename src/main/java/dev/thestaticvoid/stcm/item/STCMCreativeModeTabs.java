@@ -19,6 +19,7 @@ public class STCMCreativeModeTabs {
                     .displayItems(((itemDisplayParameters, output) -> {
                         output.accept(STCMItem.ANGEL_RING);
                         output.accept(STCMItem.FIREPROOF_RING);
+                        output.accept(STCMItem.LE_FISHE_AU_PENTABORANE);
                         output.accept(STCMItem.PROSPECTOR_PICK);
                         output.accept(STCMBlock.NEOFORGE_HAMMER);
                     })).build());

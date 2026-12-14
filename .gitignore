@@ -31,3 +31,4 @@ build/
 run/
 /.vscode
 /bin
+/.eclipse

@@ -1,5 +1,13 @@
 package dev.thestaticvoid.stcm.item;
 
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
 import dev.thestaticvoid.stcm.STCM;
 import dev.thestaticvoid.stcm.STCMComponents;
 import dev.thestaticvoid.stcm.STCMConfig;
@@ -31,14 +39,7 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.neoforged.neoforge.common.Tags;
 
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-
+@SuppressWarnings("unused")
 public class ProspectorPick extends Item {
     private static final Map<String, Integer> MaterialMap = new HashMap<>();
     private final Map<BlockState, BlockPos> depositsFound = new HashMap<>();
@@ -94,9 +95,7 @@ public class ProspectorPick extends Item {
             }
         } else {
             if (!level.isClientSide() && !player.isCrouching()) {
-                if (!player.isCrouching()) {
-                    return doDepositScan(level, player, context, pos);
-                }
+                return doDepositScan(level, player, context, pos);
             }
         }
         return super.useOn(context);
@@ -105,7 +104,7 @@ public class ProspectorPick extends Item {
 
     private InteractionResult doSampleInteraction(Level level, Player player, BlockPos blockPos, BlockState state, ResourceLocation id) {
         boolean isPlayerPlaced = false;
-        for (Property p : state.getProperties()) {
+        for (Property<?> p : state.getProperties()) {
             if (p.getName().equals("player_placed")) {
                 isPlayerPlaced = state.getValue((BooleanProperty) p);
             }
@@ -286,9 +285,9 @@ public class ProspectorPick extends Item {
     private String capitalizeFirstLetter(String word) {
         String[] separated = word.split(" ");
         StringBuilder formatted = new StringBuilder();
-        for (int i = 0; i < separated.length; i++) {
-            if (separated[i].length() > 1) {
-                formatted.append(separated[i].toUpperCase().charAt(0)).append(separated[i].substring(1)).append(" ");
+        for (String wordSplit : separated) {
+            if (wordSplit.length() > 1) {
+                formatted.append(wordSplit.toUpperCase().charAt(0)).append(wordSplit.substring(1)).append(" ");
             }
         }
 

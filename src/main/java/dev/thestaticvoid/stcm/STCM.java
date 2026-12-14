@@ -10,6 +10,7 @@ import dev.thestaticvoid.stcm.entity.STCMEntity;
 import dev.thestaticvoid.stcm.guideme.STCMGuide;
 import dev.thestaticvoid.stcm.item.STCMCreativeModeTabs;
 import dev.thestaticvoid.stcm.item.STCMItem;
+import dev.thestaticvoid.stcm.misc_registries.STCMSoundEventRegistry;
 import dev.thestaticvoid.stcm.network.STCMPacket;
 import dev.thestaticvoid.stcm.screen.STCMMenuTypes;
 import dev.thestaticvoid.stcm.world.STCMWorld;
@@ -35,7 +36,7 @@ public class STCM {
         STCMComponents.init(modEventBus);
         STCMItem.init(modEventBus);
         STCMCreativeModeTabs.init(modEventBus);
-
+        STCMSoundEventRegistry.init(modEventBus);
         STCMEntity.init(modEventBus);
         STCMMenuTypes.init(modEventBus);
         STCMWorld.init(modEventBus);

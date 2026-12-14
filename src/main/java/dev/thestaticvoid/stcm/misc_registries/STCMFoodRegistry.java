@@ -1,9 +1,6 @@
-package dev.thestaticvoid.stcm.item;
+package dev.thestaticvoid.stcm.misc_registries;
 
-import dev.thestaticvoid.stcm.STCM;
-import net.minecraft.world.effect.*;
-import net.minecraft.world.food.*;
-import net.minecraft.world.item.*;
+import net.minecraft.world.food.FoodProperties;
 
 @SuppressWarnings("unused")
 public class STCMFoodRegistry {

@@ -1,7 +1,10 @@
 package dev.thestaticvoid.stcm.item;
 
 import dev.thestaticvoid.stcm.STCM;
-import dev.thestaticvoid.stcm.item.curios.*;
+import dev.thestaticvoid.stcm.item.curios.AngelRing;
+import dev.thestaticvoid.stcm.item.curios.FireproofRing;
+import dev.thestaticvoid.stcm.misc_registries.STCMFoodRegistry;
+import dev.thestaticvoid.stcm.misc_registries.STCMSoundEventRegistry;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.neoforged.bus.api.IEventBus;
@@ -23,7 +26,11 @@ public class STCMItem {
             "prospector_pick", () -> new ProspectorPick(new Item.Properties().durability(128).stacksTo(1))
     );
 
-    public static final DeferredItem<Item> LE_FISHE_AU_PENTABORANE = ITEMS.register("le_fishe_au_pentaborane", () -> new Item(IS.of().food(STCMFoodRegistry.LE_FISHE_AU_PENTABORANE).jukeboxPlayable().rarity(Rarity.EPIC).stacksTo(16)))
+    public static final DeferredItem<Item> LE_FISHE_AU_PENTABORANE = 
+    ITEMS.register("le_fishe_au_pentaborane", 
+            () -> new Item(new Item.Properties().fireResistant().food(STCMFoodRegistry.LE_FISHE_AU_PENTABORANE)
+                .jukeboxPlayable(STCMSoundEventRegistry.LE_FISHE_AU_PENTABORANE).rarity(Rarity.EPIC).stacksTo(16))
+    );
 
     public static void init(IEventBus eventBus) {
         ITEMS.register(eventBus);
