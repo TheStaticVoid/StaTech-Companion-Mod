@@ -1,6 +1,5 @@
 package dev.thestaticvoid.stcm.block.entity;
 
-import aztech.modern_industrialization.items.ForgeTool;
 import dev.thestaticvoid.stcm.screen.NeoForgeHammerScreenHandler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -15,8 +14,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-import java.util.*;
-
+@SuppressWarnings("unused")
 public class NeoForgeHammerBlockEntity extends BaseContainerBlockEntity {
     private NonNullList<ItemStack> items;
     private final ContainerData dataAccess;
@@ -28,16 +26,16 @@ public class NeoForgeHammerBlockEntity extends BaseContainerBlockEntity {
         this.dataAccess = new ContainerData() {
             @Override
             public int get(int i) {
-                switch(i) {
-                    case 0: return NeoForgeHammerBlockEntity.this.currentRecipe;
-                    default: return -1;
-                }
+                return switch (i) {
+                    case 0 -> NeoForgeHammerBlockEntity.this.currentRecipe;
+                    default -> -1;
+                };
             }
-
+    
             @Override
             public void set(int i, int value) {
-                switch(i) {
-                    case 0: NeoForgeHammerBlockEntity.this.currentRecipe = value;
+                switch (i) {
+                    case 0 -> NeoForgeHammerBlockEntity.this.currentRecipe = value;
                 }
             }
 
@@ -86,5 +84,11 @@ public class NeoForgeHammerBlockEntity extends BaseContainerBlockEntity {
         super.saveAdditional(tag, registries);
         ContainerHelper.saveAllItems(tag, this.items, registries);
         tag.putInt("CurrentRecipe", this.currentRecipe);
+    }
+
+    @Override
+    public boolean canPlaceItem(int slot, ItemStack stack) {
+        // prevents hoppers and other automation from inserting into the container's inventory
+        return false;
     }
 }

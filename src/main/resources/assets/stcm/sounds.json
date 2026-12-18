@@ -1,0 +1,10 @@
+{
+  "music.le_fishe_au_pentaborane": {
+    "sounds": [
+      {
+        "name": "stcm:music/le_fishe_au_pentaborane",
+        "stream": true
+      }
+    ]
+  }
+}

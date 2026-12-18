@@ -54,12 +54,13 @@ repositories {
         }
     }
 
-    // For Lootr & JourneyMap
+    // For Lootr & JourneyMap & JEI Config
     maven {
         url = 'https://maven.blamejared.com'
         content {
             includeGroup 'noobanidus.mods.lootr'
             includeGroup 'info.journeymap'
+            includeGroup 'net.mezzdev.config'
         }
     }
     // For EMI
@@ -69,12 +70,12 @@ repositories {
             includeGroup "dev.emi"
         }
     }
-    // For curios
+    // For Curios
     maven {
         name = "Illusive Soulworks maven"
         url = "https://maven.theillusivec4.top/"
     }
-    // For modonomicon
+    // For Modonomicon
     maven {
         url = "https://dl.cloudsmith.io/public/klikli-dev/mods/maven/"
         content {
@@ -82,7 +83,7 @@ repositories {
         }
     }
 
-    // For create
+    // For Create
     maven {
         url = "https://maven.createmod.net"
     }
@@ -186,6 +187,7 @@ dependencies {
     implementation "net.swedz:tesseract-api-neoforge:${tesseract_version}"
     implementation "org.appliedenergistics:guideme:${guideme_version}"
     implementation "noobanidus.mods.lootr:lootr-neoforge:${lootr_version}"
+    implementation "net.mezzdev.config:mezz_config-1.21.1-neoforge:${mezz_config_version}"
     implementation "curse.maven:spectrum-${spectrum_version}"
     implementation "curse.maven:revelationary-${revelationary_version}"
     implementation "com.klikli_dev:modonomicon-${minecraft_version}-neoforge:${modonomicon_version}"
@@ -243,7 +245,9 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
                              spectrum_version_range                     : spectrum_version_range,
                              watut_version                              : watut_version,
                              watut_version_range                        : watut_version_range,
-                             create_version_range                       : create_version_range
+                             create_version_range                       : create_version_range,
+                             mezz_config_version                        : mezz_config_version,
+                             mezz_config_version_range                  : mezz_config_version_range
     ]
     inputs.properties replaceProperties
     expand replaceProperties
