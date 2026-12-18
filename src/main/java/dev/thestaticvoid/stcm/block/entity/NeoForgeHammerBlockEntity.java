@@ -85,4 +85,10 @@ public class NeoForgeHammerBlockEntity extends BaseContainerBlockEntity {
         ContainerHelper.saveAllItems(tag, this.items, registries);
         tag.putInt("CurrentRecipe", this.currentRecipe);
     }
+
+    @Override
+    public boolean canPlaceItem(int slot, ItemStack stack) {
+        // prevents hoppers and other automation from inserting into the container's inventory
+        return false;
+    }
 }
